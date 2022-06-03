@@ -1,4 +1,8 @@
 # Authentication in Gymkhana Application
+**Author**: [Saket Patel](https://github.com/samy-33)  
+**Reviewers**: [Priyansh Garg](https://github.com/garg3133)  
+**Status**: **_Draft_** | In Review | Approved
+***
 **Why do we need authentication?**  
 We want to restrict access to Gymkhana application to the people of the institute. We will identify them via their official email id.
 
