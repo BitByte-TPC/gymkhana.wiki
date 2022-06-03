@@ -1,7 +1,7 @@
 # Gymkhana: A 1000 Feet View
 **Author**: [Saket Patel](https://github.com/samy-33)  
 **Reviewers**: [Priyansh Garg](https://github.com/garg3133)  
-**Status**: **_Draft_** | In Review | Approved
+**Status**: Draft | In Review | **_Approved_**
 ***
 
 Students of IIITDM Jabalpur are highly skilled and they deserve to showcase that they are. This project aims to achieve two goals:
