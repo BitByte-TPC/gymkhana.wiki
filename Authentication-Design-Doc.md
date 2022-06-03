@@ -23,12 +23,12 @@ Users will be shown a form for login and another for signup. Once they sign up, 
 ## Social Authentication
 As our mail server is hosted on Google Workspace, we can leverage Google OAuth2 social authentication to sign/log users in. Users will be given an option to SignUp/LogIn using Official Mail ID on the landing page. When users click on that button they'll be redirected to `accounts.google.com` for authentication. Once user signs/logs in on the google, they'll be redirected back to the website with an access-token. This access-token is sent to our API which validates it and exchanges it for a local OAuth token for our API. Clients will then use this new OAuth token to authenticate themselves to the API.
 
-## Pros
+### Pros
 * Minimum complexity in the implementation as these mechanisms can be handled by libraries like: [drf-social-oauth](django-rest-framework-social-oauth2),
 * Some initial configuration might need to be done on Google Cloud Platform to create `client-id` and `client-secret` for our API.
 * One click authentication for the users.
 
-## Cons
+### Cons
 * Users won't be able to login/signup when the Internet access in the institute is down.
 
 I am leaning towards having social authentication initially and if need arises we can always provide basic authentication additionally.
