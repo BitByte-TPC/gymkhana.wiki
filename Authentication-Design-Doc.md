@@ -33,7 +33,7 @@ As our mail server is hosted on Google Workspace, we can leverage Google OAuth2 
 
 I am leaning towards having social authentication initially and if need arises we can always provide basic authentication additionally.
 
-### Design for Social Authentication
+## Design for Social Authentication
 User interaction with the interface and corresponding processes in backend goes like the following:
 1. User clicks on `Login using Google` -> Gets redirected to `accounts.google.com` for authentication.
 2. User authenticates and allows access to information like emailID and public profile -> Gets redirected back to a `redirect_uri` configures with Google.
