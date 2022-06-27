@@ -37,12 +37,29 @@ As our mail server is hosted on Google Workspace, we can leverage Google OAuth2 
 
 I am leaning towards having social authentication initially and if need arises we can always provide basic authentication additionally.
 
-## Design for Social Authentication
-User interaction with the interface and corresponding processes in backend goes like the following:
-1. User clicks on `Login using Google` -> Gets redirected to `accounts.google.com` for authentication.
-2. User authenticates and allows access to information like emailID and public profile -> Gets redirected back to a `redirect_uri` configures with Google.
-3. UI sends the `access_token` received from Google to the API -> API validates the token internally with Google and generates internal `access_token`
-3. User receives the internal `access_token` and stores it in the `sessionStorage` to reuse it.
-4. User is logged in -> Moving forward user needs to send this internal `access_token` with each request to the API.
+## Design for Social Authentication (Deprecated)
+~~User interaction with the interface and corresponding processes in backend goes like the following:~~  
+~~1. User clicks on `Login using Google` -> Gets redirected to `accounts.google.com` for authentication.~~  
+~~2. User authenticates and allows access to information like emailID and public profile -> Gets redirected back to a `redirect_uri` configures with Google.~~  
+~~3. UI sends the `access_token` received from Google to the API -> API validates the token internally with Google and generates internal `access_token`~~  
+~~3. User receives the internal `access_token` and stores it in the `sessionStorage` to reuse it.~~  
+~~4. User is logged in -> Moving forward user needs to send this internal `access_token` with each request to the API.~~  
 
-Above is just the high level view of how it is going to be like. We might face some issues while implementation which are hard to estimate at this point.
+~~Above is just the high level view of how it is going to be like. We might face some issues while implementation which are hard to estimate at this point.~~  
+
+## Design for Social Authentication (Updated)
+We use Google OAuth2 flow to log user in. User journey and API actions that make it work are as follows:
+1. User clicks on `SIGN IN` button on the UI.
+2. UI redirects the user to Google login page.
+3. User uses their `iiitdmj` account to authorize the UI to access its `openid`, `profile` and `email` resources. User will be shown an error if they try to log in using email id that doesn't belong to `iiitdmj` organization.
+4. After user successfully signs in to their google account, they are redirected to Gymkhana UI with an `authorization_code`.
+5. UI sends the `authorization_code` to the API on `/auth/token`.
+6. API validates the `authorization_code` with Google, and exchanges it for an `id_token`.
+7. The `id_token` is a JSON Web Token (JWT). This JWT is verified using Google's certificates.
+8. The `id_token` is decoded and user information like `email`, `first_name`, `last_name`, `profile_picture` is extracted from it.
+9. If user with extracted `email` does not exist, then a new account is created for the user and the other user info extracted from the `id_token` is stored in it.
+10. If the user exists
+  - If a valid token exists, then it is returned to the user.
+  - If a valid token doesn't exist, new token is sent to the user after deleting the expired token if one exists.
+11. UI receives the `access_token` along with basic user information that was extracted from the `id_token`.
+12. UI uses this token to access protected API routes by sending it into an `Authorization` header.
