@@ -63,3 +63,6 @@ We use Google OAuth2 flow to log user in. User journey and API actions that make
   - If a valid token doesn't exist, new token is sent to the user after deleting the expired token if one exists.
 11. UI receives the `access_token` along with basic user information that was extracted from the `id_token`.
 12. UI uses this token to access protected API routes by sending it into an `Authorization` header.
+
+## User Log Off
+After user is done using the application, they probably want to log off. We will have an endpoint `auth/token:remove`. This will delete the token from the db.
