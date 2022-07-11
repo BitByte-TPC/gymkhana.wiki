@@ -24,7 +24,7 @@ Currently, all the club activities such as club registrations, hosting an event,
 Each club will have its own page where we will show some basic info about the club and an option to register for the club 
 if the deadline is open. The content of this page will be only editable by the core members of the club. This page will be accessible to all.
 
-The `api` response for this page will include
+The api response/form fields for this page will include
 ```ts
 {
   logo_url: string,
@@ -37,3 +37,18 @@ The `api` response for this page will include
 - #### Events management page
 Each club will have an events management page which will be accessible by the core member of the club. This page will allow them to create, 
 update or delete events. 
+
+The api response/form fields for this page will include
+```ts
+{
+  banner_url?: string,
+  description: string,
+  event_name: string,
+  address/link: string,
+  datetime: date,
+}
+```
+
+- #### Event page
+Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
+It will also have an option to RSVP for the event.
