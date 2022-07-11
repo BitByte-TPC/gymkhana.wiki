@@ -1,0 +1,39 @@
+# Clubs and events
+
+**Author**: [Aksh Bansal](https://github.com/Aksh-Bansal-dev) <br/>
+**Reviewer**: [Saket Patel](https://github.com/samy-33) <br/>
+**Status**: Draft
+
+***
+
+### Why?
+
+Currently, all the club activities such as club registrations, hosting an event, making and managing event reports, etc. are done by the club members and the college administration (generally) through emails. This way is usually pretty inefficient because emails get lost and a lot of time is spent doing tasks which can be automated. So, this project will help both the club members and the college administration to manage gymkhana activities.
+
+
+### Goals
+
+- Help students explore and join clubs easily.
+- Make it easier to host and manage an event.
+- Make it easier for college administrators to view club activities.
+
+
+### Features
+
+- #### Club pages 
+Each club will have its own page where we will show some basic info about the club and an option to register for the club 
+if the deadline is open. The content of this page will be only editable by the core members of the club. This page will be accessible to all.
+
+The `api` response for this page will include
+```ts
+{
+  logo_url: string,
+  description: string,
+  club_name: string,
+  deadline: date,
+}
+```
+
+- #### Events management page
+Each club will have an events management page which will be accessible by the core member of the club. This page will allow them to create, 
+update or delete events. 
