@@ -22,7 +22,9 @@ Currently, all the club activities such as club registrations, hosting an event,
 
 - #### Club pages 
 Each club will have its own page where we will show some basic info about the club and an option to register for the club 
-if the deadline is open. The content of this page will be only editable by the core members of the club. This page will be accessible to all.
+if the deadline is open. This page will be accessible to all. The content of this page will be only editable by the core members of the club. 
+
+The register button will redirect users to a Google form which will be provided by the club's core team. Google form makes sense here because each club may require a different set of fields and also it is good for the core team to have a response sheet of all members and their details. **But we have to think of a way to know if a user has successfully submitted the form or not**.
 
 The api response/form fields for this page will include
 ```ts
@@ -31,6 +33,7 @@ The api response/form fields for this page will include
   description: string,
   club_name: string,
   deadline: date,
+  registeration_link: string,
 }
 ```
 
@@ -52,3 +55,7 @@ The api response/form fields for this page will include
 - #### Event page
 Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
 It will also have an option to RSVP for the event.
+
+- #### Event reports
+
+- #### Lecture hall/lab booking
