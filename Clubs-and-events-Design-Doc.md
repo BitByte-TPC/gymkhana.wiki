@@ -42,7 +42,7 @@ The api response/form fields for this page will include
 
 - #### Events management page
 Each club will have an events management page which will be accessible by the core member of the club. This page will allow them to create, 
-update or delete events. The link to this page will be visible on the sidebar.
+update or delete events. The link to this page will be visible on the sidebar. 
 
 The api response/form fields for this page will include
 ```ts
@@ -60,7 +60,9 @@ We will also show the number of RSVPs for the past and ongoing events.
 
 - #### Event page
 Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
-It will also have an option to RSVP for the event. This will help event hosts to keep track of how many students are attending the event. This page can be visited by clicking on the event card.
+It will also have an option to RSVP for the event. This will help event hosts to keep track of how many students are attending the event. This page can be visited by clicking on the event card. 
+
+We will also add email notifications and reminders for the events later.
 
 
 - #### Event reports
@@ -73,6 +75,10 @@ The api response/form fields for this page will include
   report_link: string,
 }
 ```
+
+- #### Club news
+_This can be implemented later._
+
 
 - #### Lecture hall/lab booking
 _This can be implemented later._
