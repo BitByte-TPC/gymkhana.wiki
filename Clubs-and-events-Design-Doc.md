@@ -24,7 +24,9 @@ Currently, all the club activities such as club registrations, hosting an event,
 Each club will have its own page where we will show some basic info about the club and an option to register for the club 
 if the deadline is open. This page will be accessible to all. The content of this page will be only editable by the core members of the club. This page can be visited by clicking on the club card.
 
-The register button will redirect users to a Google form which will be provided by the club's core team. Google form makes sense here because each club may require a different set of fields and also it is good for the core team to have a response sheet of all members and their details. The app will get notified if the form is successfully submitted using [webhook](https://medium.com/@eyalgershon/sending-a-webhook-for-each-google-forms-submission-a0e73f72b397) in the google form.
+The register button will redirect users to a Google form which will be provided by the club's core team. Google form makes sense here because each club may require a different set of fields and also it is good for the core team to have a response sheet of all members and their details. The app will get notified if the form is successfully submitted using [webhook](https://medium.com/@eyalgershon/sending-a-webhook-for-each-google-forms-submission-a0e73f72b397) in the google form and then we will save it in our database.
+
+We will disable the registration button if the user has already registered for this club.
 
 The api response/form fields for this page will include
 ```ts
@@ -34,6 +36,7 @@ The api response/form fields for this page will include
   club_name: string,
   deadline: date,
   registeration_link: string,
+  registered: boolean,
 }
 ```
 
@@ -53,9 +56,12 @@ The api response/form fields for this page will include
 }
 ```
 
+We will also show the number of RSVPs for the past and ongoing events.
+
 - #### Event page
 Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
 It will also have an option to RSVP for the event. This will help event hosts to keep track of how many students are attending the event. This page can be visited by clicking on the event card.
+
 
 - #### Event reports
 Each club will have an event reports page which will be visible to college administrators and will be editable by the club's core members. This will contain event reports(Google docs) for all events conducted by the club. The link to this page will be visible on the sidebar.
