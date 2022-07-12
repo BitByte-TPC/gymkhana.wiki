@@ -2,13 +2,13 @@
 
 **Author**: [Aksh Bansal](https://github.com/Aksh-Bansal-dev) <br/>
 **Reviewer**: [Saket Patel](https://github.com/samy-33) <br/>
-**Status**: Draft
+**Status**: In review
 
 ***
 
 ### Why?
 
-Currently, all the club activities such as club registrations, hosting an event, making and managing event reports, etc. are done by the club members and the college administration (generally) through emails. This way is usually pretty inefficient because emails get lost and a lot of time is spent doing tasks which can be automated. So, this project will help both the club members and the college administration to manage gymkhana activities.
+Currently, all the club activities such as club registrations, hosting an event, making and managing event reports, etc. are done by the club members and the college administration (generally) through emails. This way is usually pretty inefficient because emails get lost and a lot of time is spent doing tasks that can be automated. So, this project will help both the club members and the college administration to manage gymkhana activities.
 
 
 ### Goals
