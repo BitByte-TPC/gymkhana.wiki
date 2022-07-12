@@ -24,7 +24,7 @@ Currently, all the club activities such as club registrations, hosting an event,
 Each club will have its own page where we will show some basic info about the club and an option to register for the club 
 if the deadline is open. This page will be accessible to all. The content of this page will be only editable by the core members of the club. 
 
-The register button will redirect users to a Google form which will be provided by the club's core team. Google form makes sense here because each club may require a different set of fields and also it is good for the core team to have a response sheet of all members and their details. **But we have to think of a way to know if a user has successfully submitted the form or not**.
+The register button will redirect users to a Google form which will be provided by the club's core team. Google form makes sense here because each club may require a different set of fields and also it is good for the core team to have a response sheet of all members and their details. The app will get notified if the form is successfully submitted using [webhook](https://medium.com/@eyalgershon/sending-a-webhook-for-each-google-forms-submission-a0e73f72b397) in the google form.
 
 The api response/form fields for this page will include
 ```ts
@@ -57,5 +57,6 @@ Each event will have a page that will be accessible to all. This will show basic
 It will also have an option to RSVP for the event.
 
 - #### Event reports
+
 
 - #### Lecture hall/lab booking
