@@ -54,9 +54,10 @@ The api response/form fields for this page will include
 
 - #### Event page
 Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
-It will also have an option to RSVP for the event.
+It will also have an option to RSVP for the event. This will help event hosts to keep track of how many students are attending the event.
 
 - #### Event reports
-
+Each club will have an event reports page which will be visible to college administrators and will be editable by the club's core members. This will contain event reports(Google docs) for all events conducted by the club.
 
 - #### Lecture hall/lab booking
+_This can be implemented later._
