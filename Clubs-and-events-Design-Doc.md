@@ -56,7 +56,7 @@ The api response/form fields for this page will include
 }
 ```
 
-We will also show the number of RSVPs for the past and ongoing events.
+We will also show the number of RSVPs(registrations) for the past and ongoing events.
 
 - #### Event page
 Each event will have a page that will be accessible to all. This will show basic info about the event as mentioned in the prev feature.
