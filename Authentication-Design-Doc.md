@@ -64,5 +64,10 @@ We use Google OAuth2 flow to log user in. User journey and API actions that make
 11. UI receives the `access_token` along with basic user information that was extracted from the `id_token`.
 12. UI uses this token to access protected API routes by sending it into an `Authorization` header.
 
+## Authentication middleware
+A middleware would be created to authenticate requests having token in `Authorization` request header. The header value will have `Bearer` as the token prefix.
+
+This middleware will authenticate the requests and add the `user` whom the `token` belongs to to the request. Views can access the authenticated user using `request.user`.
+
 ## User Log Off
-After user is done using the application, they probably want to log off. We will have an endpoint `auth/token:remove`. This will delete the token from the db.
+After user is done using the application, they probably want to log off. We will have an endpoint `auth/token:revoke`. This will delete the token from the db.
